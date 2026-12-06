@@ -1,11 +1,11 @@
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_URL = process.env.REACT_APP_API_URL || 'https://inscripciones-de-talleres.vercel.app/api'
 
 export const obtenerTalleres = async () => {
   const response = await fetch(`${API_URL}/talleres`);
   const data = await response.json();
   if (!response.ok) {
     throw new Error(data.error?.message || 'Error al obtener los talleres');
-  }
+  } 
   return data.data;
 };
 
