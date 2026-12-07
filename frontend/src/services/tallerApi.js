@@ -1,4 +1,4 @@
-const API_URL = process.env.REACT_APP_API_URL || 'https://inscripciones-de-talleres.vercel.app/api'
+const API_URL = process.env.REACT_APP_API_URL || 'https://inscripciones-de-talleres-q3gr.vercel.app/api';
 
 export const obtenerTalleres = async () => {
   const response = await fetch(`${API_URL}/talleres`);
