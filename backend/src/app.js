@@ -1,11 +1,22 @@
 const express = require('express');
 const cors = require('cors');
 const tallerRoutes = require('./routes/taller.routes');
+const connectDB = require('./config/db');
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+// Middleware to ensure DB connection in serverless / all requests
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
 
 // Routes
 app.use('/api/talleres', tallerRoutes);
@@ -26,3 +37,4 @@ app.use((err, req, res, next) => {
 });
 
 module.exports = app;
+
