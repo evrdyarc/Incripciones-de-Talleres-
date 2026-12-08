@@ -1,8 +1,12 @@
 {
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": "backend/src/app.js"
+    },
+    {
       "source": "/(.*)",
-      "destination": "src/server.js"
+      "destination": "frontend/build/index.html"
     }
   ]
 }
